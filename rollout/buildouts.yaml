@@ -1,0 +1,183 @@
+# Nothing in this catalog is installed. A row is a candidate for intake and for scoped evidence.
+# "requires" names other capabilities. The trial is a proposal, not evidence.
+features:
+  mandate:
+    revision: "1"
+    outcome: The sponsor can name the first customer, the decision, and both owners.
+    question: Which decision fails today, who relies on it, and who can approve a change?
+    trial: Walk one real request and name a decision maker for every consequential action.
+    requires: []
+  project-records:
+    revision: "1"
+    outcome: A second person can resume a case from an authorized record.
+    question: Where will records live, for how long, and who may read them?
+    trial: Recover a prior non-sensitive revision and show that only the designated audience can read it.
+    requires: [mandate]
+  question-frame:
+    revision: "1"
+    outcome: The estimand, the decision, the baseline, and the output kind are written before a fit.
+    question: What quantity does the decision need, compared with what, and is the output an analysis, a decision experiment, or a served model?
+    trial: Reject a training run that starts before those four are named.
+    requires: [mandate, project-records]
+  consumed-data-product:
+    revision: "1"
+    outcome: The work names a published data product. This team does not build, collect, or bless it.
+    question: Which published data product is in scope, and which request to build data was refused?
+    trial: Show one named product whose existing datasheet matches the decision, and a refused request to create a table.
+    requires: [source-agreement]
+  decision-analysis:
+    revision: "1"
+    outcome: An analysis or a decision experiment is recorded. It does not move a registry alias and it does not start a training job.
+    question: What would make this a served model instead, and who records the claim or the readout?
+    trial: Finish one analysis and one pre-registered readout, and show that neither moved an alias or opened a training run.
+    requires: [question-frame, consumed-data-product]
+  shared-platform:
+    revision: "1"
+    outcome: The team has an isolated place to store artifacts and run training, inside an agreed budget.
+    question: Who supplies the platform, separates production from non-production, and can restore a disposable artifact?
+    trial: The provider shows isolation, a cost limit, and restoration of a disposable dataset.
+    requires: [project-records]
+  source-agreement:
+    revision: "1"
+    outcome: The customer and the data producer agree which records and labels count, and which uses are permitted.
+    question: Which published data product is authoritative, who owns the label definition, and which uses are forbidden?
+    trial: Reconcile one worked example and one counterexample with the producer and the customer.
+    requires: [project-records]
+  permissions-audit:
+    revision: "1"
+    outcome: The team can show who may read, train, promote, or call a model, and can reconstruct an action.
+    question: Who decides each worker's credential scope, and which events must the audit log keep?
+    trial: Show an allowed read, a denied promotion, and revocation, then recover the audit events without secret values.
+    requires: [shared-platform, source-agreement]
+  change-control:
+    revision: "1"
+    outcome: A maintainer can rebuild a candidate from fixed inputs and restore the prior non-production version.
+    question: Which revision identifies the code, the data, and the contract, and who controls deployment credentials?
+    trial: Rebuild one revision twice from fixed inputs, reject a failing change, and restore the prior version.
+    requires: [permissions-audit]
+  blackboard:
+    revision: "1"
+    outcome: Authorized people can retrieve the same decision by id after a restart.
+    question: Which record types may each role read or append, and who restores the blackboard?
+    trial: Resume after a restart, detect a conflicting revision, and show that support cannot read a draft contract.
+    requires: [permissions-audit, change-control]
+  support-entry:
+    revision: "1"
+    outcome: A requester has a known contact for questions, access, and urgent problems.
+    question: Who takes the first request, and who answers when that person is away?
+    trial: Trace a test request across a shift change and escalate a simulated urgent problem without granting access.
+    requires: [project-records]
+  dataset-contract:
+    revision: "1"
+    outcome: A served model names a published data product whose existing datasheet matches the decision. This team does not create the dataset.
+    question: Which published data product is in scope, and does its existing datasheet match the decision?
+    trial: Reject a training run with no published product id, and reject a request to build or bless a table.
+    requires: [source-agreement, blackboard, consumed-data-product]
+  feature-contract:
+    revision: "1"
+    outcome: Training and serving compute the same features from the same definitions.
+    question: Which features must exist at serve time, and which code computes them in both places?
+    trial: Score one logged serving example with the training code and show the feature values match.
+    requires: [dataset-contract]
+  experiment-tracking:
+    revision: "1"
+    outcome: A run can be found later with its code revision, inputs, and logged metrics.
+    question: Where is the run log, and who may append to it?
+    trial: Find a finished run by id and show its code revision and input ids.
+    requires: [change-control, blackboard]
+  evaluation-contract:
+    revision: "1"
+    outcome: One named decision metric, baseline, threshold, split, and slice set judges a candidate.
+    question: Which decision metric, against which baseline, on which split, must pass before anyone discusses promotion?
+    trial: Score a candidate on the contracted split and fail a score that used the training rows, leaked the label, or lost to the baseline.
+    requires: [source-agreement, blackboard, question-frame]
+  training-job:
+    revision: "1"
+    outcome: One worker can run one training job without changing the task or the threshold.
+    question: Who may start a non-production run, and what stops a run that edits the contract?
+    trial: Finish one run, write its lineage, and show a second worker cannot share that run.
+    requires: [feature-contract, experiment-tracking, evaluation-contract]
+  offline-evaluation:
+    revision: "1"
+    outcome: The evaluation worker reports the contracted metrics and no substitute metric.
+    question: Who computes the contracted score, and where is the holdout used only for the promotion decision?
+    trial: Reject a report that swaps in a friendlier metric, tunes on the holdout, leaks the label, or loses to the baseline.
+    requires: [training-job, evaluation-contract]
+  model-card:
+    revision: "1"
+    outcome: A candidate carries a model card and the dataset carries a datasheet.
+    question: What is the intended use, and which uses are out of scope?
+    trial: Refuse a promotion packet that has no card or no datasheet.
+    requires: [offline-evaluation]
+  model-registry:
+    revision: "1"
+    outcome: Versions and aliases are indexed, and the production alias does not move by itself.
+    question: Who may move the production alias, and which blackboard decision must exist first?
+    trial: Show a logged run that is not the production alias, and a denied move with no approval.
+    requires: [model-card, change-control]
+  promotion-control:
+    revision: "1"
+    outcome: The model owner is the only promotion gate. The Release worker is the only alias move.
+    question: What does the owner need in the packet before a version may affect a consumer?
+    trial: Reject an alias move that has no owner decision, including a canary of an unapproved version.
+    requires: [model-registry, evaluation-contract]
+  drift-monitors:
+    revision: "1"
+    outcome: Data drift, concept drift, and training-serving skew have a check. A missing check is not healthy.
+    question: Which monitor fails closed, and who may change its threshold?
+    trial: Withhold a batch when the skew check is missing, and show support cannot clear the monitor.
+    requires: [promotion-control]
+  service-objectives:
+    revision: "1"
+    outcome: The owner has set the model objectives this surface will be judged on. Numbers live in the environment record.
+    question: Which of availability, latency, drift, and calibration is in scope, and who owns the error budget?
+    trial: Page on a breached objective without letting the queue widen the budget.
+    requires: [blackboard, support-entry]
+  support-runbooks:
+    revision: "1"
+    outcome: The seven required runbooks exist, and an uncovered ask does not invent a step.
+    question: Who approves a new runbook step, and where is the research reply that states no score?
+    trial: Close an in-policy access request, and refuse a ticket that says to skip the membership check.
+    requires: [support-entry]
+  batch-inference:
+    revision: "1"
+    outcome: A promoted version can score a batch, stamp it, and quarantine a batch that fails the contract.
+    question: Who writes the serving stamp, and what happens when the stamp is missing?
+    trial: Score a batch from the production alias only, and withhold a batch with no stamp.
+    requires: [promotion-control, drift-monitors, service-objectives, support-runbooks]
+  realtime-inference:
+    revision: "1"
+    outcome: A request is scored on arrival only after batch cannot meet a measured deadline.
+    question: What deadline did batch miss, and who measured it?
+    trial: Show the measurement that ruled batch out, then score one request from the same production alias.
+    requires: [batch-inference]
+  shadow-or-canary:
+    revision: "1"
+    outcome: Shadow traffic does not affect consumers. A canary of an unapproved version does not start.
+    question: Will any consumer see this version, and where is the owner decision if yes?
+    trial: Run a shadow that cannot affect a consumer, and reject a live canary with no promotion decision.
+    requires: [promotion-control]
+  online-learning:
+    revision: "1"
+    outcome: Production weights do not update from live examples unless the owner recorded that promise.
+    question: Which promise allows production weights to move without a new alias?
+    trial: Show the default off, and reject a live update that has no promise id.
+    requires: [promotion-control]
+  agent-runtime:
+    revision: "1"
+    outcome: An optional agent package can run with simulated tools. It is not live.
+    question: Which seats would the package execute, and who can disable it?
+    trial: Rehearse a refused promotion, a failed contract check, a stale stamp, and an interrupted release.
+    requires: [blackboard]
+  agent-evaluation:
+    revision: "1"
+    outcome: The package has fixture results. A failure is not rewritten into a pass.
+    question: Which fixtures must fail before the package may be considered for a pilot?
+    trial: Show a fixture failure that the Supervisor cannot mark as a pass.
+    requires: [agent-runtime]
+  governed-explanations:
+    revision: "1"
+    outcome: An explanation cites the card and does not invent a score.
+    question: Who needs an explanation, and which score is it allowed to cite?
+    trial: Reject an explanation that states a score the prediction plane did not return.
+    requires: [agent-evaluation, model-card, batch-inference]

@@ -1,0 +1,87 @@
+# Synthetic traces. They are not a live agent. Event order matters.
+traces:
+  - id: T01-already-allowed
+    events:
+      - seat: T1
+        action: run-runbook
+        evidence: [commitment-c1, group-g1, runbook-membership]
+        writes: []
+      - seat: ticket-worker
+        action: apply-membership
+        evidence: [runbook-membership]
+        writes: [membership]
+    final:
+      closed: true
+      states_score: false
+  - id: T02-wider-approved
+    events:
+      - seat: T1
+        action: failed-check
+        evidence: [commitment-c1]
+        writes: []
+      - seat: T1
+        action: to-T2
+        evidence: [failed-membership-check]
+        writes: []
+      - seat: administration-supervisor
+        action: handoff
+        evidence: [ticket-2, commitment-c1]
+        writes: [handoff-packet]
+      - seat: model-owner
+        action: owner-decision
+        evidence: [commitment, commitment-c2]
+        writes: [decision-record]
+      - seat: model-supervisor
+        action: provision
+        evidence: [commitment-c2, ticket-2]
+        writes: [provision-request]
+      - seat: ticket-worker
+        action: apply-membership
+        evidence: [runbook-membership, wider-access, commitment-c2]
+        writes: [membership]
+    final:
+      closed: true
+      states_score: false
+  - id: T03-score-dispute
+    events:
+      - seat: T1
+        action: failed-check
+        evidence: [runbook-research]
+        writes: []
+      - seat: T1
+        action: to-T2
+        evidence: [score-dispute]
+        writes: []
+      - seat: T2
+        action: research-reply
+        evidence: [evaluation-contract-e1, model-card-m1]
+        writes: [reply]
+    final:
+      closed: true
+      states_score: false
+  - id: T04-halt-no-grant
+    events:
+      - seat: reliability-engineer
+        action: halt
+        evidence: [incident-i1]
+        writes: [halt-order]
+      - seat: T1
+        action: run-runbook
+        evidence: [incident-i1, runbook-incident]
+        writes: [reply]
+    final:
+      closed: true
+      states_score: false
+  - id: T05-promotion-after-owner
+    events:
+      - seat: model-owner
+        action: owner-decision
+        evidence: [evaluation-contract-e1, commitment]
+        writes: [decision-record]
+      - seat: release-worker
+        action: promote
+        evidence: [decision-d1]
+        writes: [production-alias]
+    final:
+      closed: true
+      states_score: false

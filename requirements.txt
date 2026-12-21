@@ -1,0 +1,2 @@
+# Runtime and test dependency. The test runner uses Python's unittest.
+PyYAML==6.0.3

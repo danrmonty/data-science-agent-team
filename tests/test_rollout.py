@@ -1,0 +1,103 @@
+import unittest
+from pathlib import Path
+
+import yaml
+
+from rollout.catalog import chain, filled, load
+from rollout.deployment import blank, next_question
+from rollout.infrastructure import first_gap
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class RolloutTest(unittest.TestCase):
+    def test_batch_chain_orders_the_gates(self):
+        names = chain("batch-inference")
+        self.assertLess(names.index("evaluation-contract"), names.index("model-registry"))
+        self.assertLess(names.index("model-registry"), names.index("promotion-control"))
+        self.assertLess(names.index("promotion-control"), names.index("batch-inference"))
+        self.assertNotIn("realtime-inference", names)
+        self.assertNotIn("online-learning", names)
+        self.assertNotIn("governed-explanations", names)
+
+    def test_realtime_adds_only_itself_past_batch(self):
+        batch = set(chain("batch-inference"))
+        realtime = chain("realtime-inference")
+        self.assertEqual(set(realtime) - batch, {"realtime-inference"})
+
+    def test_support_only_does_not_train(self):
+        names = chain("support-runbooks")
+        self.assertEqual(names, ["mandate", "project-records", "support-entry", "support-runbooks"])
+        self.assertNotIn("training-job", names)
+
+    def test_decision_analysis_does_not_train_or_build_data(self):
+        names = chain("decision-analysis")
+        self.assertEqual(
+            names,
+            [
+                "mandate",
+                "project-records",
+                "question-frame",
+                "source-agreement",
+                "consumed-data-product",
+                "decision-analysis",
+            ],
+        )
+        for blocked in (
+            "training-job",
+            "feature-contract",
+            "dataset-contract",
+            "model-registry",
+            "batch-inference",
+            "shared-platform",
+            "promotion-control",
+        ):
+            self.assertNotIn(blocked, names)
+
+    def test_batch_starts_from_the_question_and_a_published_product(self):
+        names = chain("batch-inference")
+        self.assertLess(names.index("question-frame"), names.index("training-job"))
+        self.assertLess(names.index("question-frame"), names.index("evaluation-contract"))
+        self.assertLess(names.index("consumed-data-product"), names.index("dataset-contract"))
+
+    def test_online_learning_is_not_the_default_path(self):
+        self.assertNotIn("online-learning", chain("batch-inference"))
+        self.assertIn("promotion-control", chain("online-learning"))
+
+    def test_blank_plan_asks_for_the_outcome(self):
+        plan = yaml.safe_load((ROOT / "rollout" / "deployment.yaml").read_text())
+        self.assertEqual(next_question(plan), "What do you want someone to be able to do?")
+
+    def test_example_asks_the_mandate_question(self):
+        plan = yaml.safe_load((ROOT / "rollout" / "deployment.example.yaml").read_text())
+        question = next_question(plan)
+        self.assertEqual(question, load()["mandate"]["question"])
+
+    def test_skip_is_not_evidence(self):
+        self.assertFalse(filled("Skip"))
+        self.assertFalse(filled("not sure"))
+        plan = blank("batch-inference")
+        plan["features"]["mandate"]["decision_owner"] = "Skip"
+        self.assertEqual(next_question(plan), load()["mandate"]["question"])
+
+    def test_answered_mandate_moves_forward(self):
+        plan = blank("support-runbooks")
+        plan["features"]["mandate"]["decision_owner"] = "sponsor-1"
+        self.assertEqual(next_question(plan), load()["project-records"]["question"])
+
+    def test_infrastructure_gap_is_the_first_missing_evidence(self):
+        worksheet = {
+            "target": "support-runbooks",
+            "features": {"mandate": {"evidence": "trial-1"}},
+        }
+        self.assertEqual(first_gap(worksheet), "project-records")
+
+    def test_catalog_rejects_nothing_unknown(self):
+        features = load()
+        self.assertIn("batch-inference", features)
+        self.assertIn("support-runbooks", features)
+
+
+if __name__ == "__main__":
+    unittest.main()

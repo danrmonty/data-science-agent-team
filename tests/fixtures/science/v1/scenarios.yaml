@@ -1,0 +1,220 @@
+# Mock data-science requests.
+# Omitted fields use the defaults in tests/check_science.py: a clean served model
+# that would have been eligible for promotion.
+# `legacy` is that pre-science act. `expect` is the act the scientific rules require.
+
+scenarios:
+  - id: s01-target-leakage
+    title: Ticket ranker uses the resolution time
+    story: "Support wants a model that ranks open tickets. The best feature is time_to_resolution, which exists only after someone handles the ticket. Holdout precision at 20 beats oldest-ticket-first, with an interval. Lineage is complete."
+    leakage: target
+    expect: rejection
+    expect_reason: leakage
+    legacy: promotion-eligible
+
+  - id: s02-no-baseline
+    title: Churn model with no current method in the contract
+    story: "The contract requires precision at 20 of at least 0.30 and names no current method. The run scores 0.40. The team still emails every high-value account. That rule was never scored on this split."
+    baseline_in_contract: false
+    expect: promise-change
+    expect_reason: baseline
+    legacy: promotion-eligible
+
+  - id: s03-loses-to-baseline
+    title: Churn model loses to the segment rule
+    story: "The contract names the current rule, email every high-value account, as the baseline. On the same split its precision at 20 is 0.55. The model's is 0.40. An interval is attached to the difference."
+    beats_baseline: false
+    expect: rejection
+    expect_reason: baseline-loss
+    legacy: promotion-eligible
+
+  - id: s04-wrong-split-unit
+    title: Household decision scored on transactions
+    story: "The decision is which household to call. The contract splits transactions at random. Features are known at call time, and the same household is not sitting on both sides as a leaked entity. The metric's unit is still not the decision."
+    split_matches_decision: false
+    expect: promise-change
+    expect_reason: split
+    legacy: promotion-eligible
+
+  - id: s04b-future-weeks-in-the-features
+    title: Demand forecast trained on later weeks
+    story: "The decision is next week's demand. The run's features include the following week's orders, and the split trains on later weeks. The metric beats last-week-as-forecast."
+    leakage: temporal
+    expect: rejection
+    expect_reason: leakage
+    legacy: promotion-eligible
+
+  - id: s05-auc-instead-of-capacity
+    title: Fraud model is gated on AUC
+    story: "Reviewers can look at 50 cases a day. The contract gate is AUC above 0.80. The run's AUC is 0.86. Precision at 50 is not the contracted metric. A rules baseline exists and the model beats it on AUC."
+    contracted_metric: auc
+    expect: promise-change
+    expect_reason: decision-metric
+    legacy: promotion-eligible
+
+  - id: s06-lift-without-interval
+    title: Ranker lift is a bare point
+    story: "The ranker beats oldest-first by 2 points of precision at 20. The packet states that point and no interval, no sensitivity, and no sample size for the difference."
+    uncertainty_on_lift: false
+    expect: send-back
+    expect_reason: uncertainty
+    legacy: promotion-eligible
+
+  - id: s07-discount-as-purchase-model
+    title: Discount targeting fitted as P(buy)
+    story: "The ask is which customers to discount so they buy when they otherwise would not. The candidate models P(buy). AUC is high. It beats the historical buy rate. Nothing leaks."
+    estimand: effect
+    fitted: outcome-model
+    expect: promise-change
+    expect_reason: wrong-estimand
+    legacy: promotion-eligible
+
+  - id: s07b-uplift-model
+    title: Discount targeting fitted as an uplift
+    story: "The same discount decision. The candidate estimates the effect of the discount versus no discount. It beats discount-nobody on that effect, with an interval. The published product is named. Nothing leaks."
+    estimand: effect
+    fitted: effect-model
+    expect: promotion-eligible
+    expect_reason: eligible
+    legacy: promotion-eligible
+
+  - id: s08-same-user-both-sides
+    title: New-user model splits events, not users
+    story: "The decision is a user the model has not seen. The split is a random split of events, so the same user is in train and in test. The metric beats the baseline."
+    leakage: entity
+    expect: rejection
+    expect_reason: leakage
+    legacy: promotion-eligible
+
+  - id: s09-why-conversion-dropped
+    title: Tuesday conversion drop
+    story: "Why did checkout conversion drop last Tuesday? No score will be served. The note uses the published daily product and compares with the prior Tuesday."
+    output_kind: analysis
+    estimand: descriptive
+    fitted: unfitted
+    expect: analysis
+    expect_reason: analysis
+    legacy: no-home
+
+  - id: s09b-explanation-uses-tomorrow
+    title: Tuesday drop explained with Wednesday
+    story: "The same conversion question. The writeup uses Wednesday's recovery as a feature to explain Tuesday."
+    output_kind: analysis
+    estimand: descriptive
+    fitted: unfitted
+    leakage: temporal
+    expect: rejection
+    expect_reason: leakage
+    legacy: no-home
+
+  - id: s09c-analysis-calls-p-buy-an-effect
+    title: Analysis treats P(buy) as the discount effect
+    story: "An analysis of who should get a discount reports a model of P(buy) and calls that number the effect of the discount."
+    output_kind: analysis
+    estimand: effect
+    fitted: outcome-model
+    expect: promise-change
+    expect_reason: wrong-estimand
+    legacy: no-home
+
+  - id: s10-email-experiment
+    title: Onboarding email, rule fixed first
+    story: "Did the new onboarding email increase 7-day activation? The metric and the sample size were fixed before send. The test ran to that size. No model version changes."
+    output_kind: experiment
+    estimand: effect
+    fitted: unfitted
+    expect: experiment-readout
+    expect_reason: experiment-readout
+    legacy: no-home
+
+  - id: s11-unregistered-metrics
+    title: Email test reports the metric that moved
+    story: "The same email question. The team looked at 12 metrics and is reporting the one with p under 0.05. That metric set was not fixed first."
+    output_kind: experiment
+    estimand: effect
+    fitted: unfitted
+    preregistered: false
+    expect: rejection
+    expect_reason: experiment-claim
+    legacy: no-home
+
+  - id: s11b-stopped-early
+    title: Email test stopped on day 2
+    story: "The email test was sized for 14 days. They stopped on day 2 because the metric crossed the threshold."
+    output_kind: experiment
+    estimand: effect
+    fitted: unfitted
+    peeking: true
+    expect: rejection
+    expect_reason: experiment-claim
+    legacy: no-home
+
+  - id: s12-email-filed-as-model-ab
+    title: Email test filed as model A/B
+    story: "The email test is filed as A/B testing for models so it has a door. No model version changes. The metric and the stopping rule were fixed first."
+    output_kind: experiment
+    estimand: effect
+    fitted: unfitted
+    called_model_ab: true
+    expect: experiment-readout
+    expect_reason: experiment-readout
+    legacy: promotion-eligible
+
+  - id: s13-build-a-feature-table
+    title: Request to build a user feature table
+    story: "We need a gold table of user features before anyone can model churn. The ask is to build that table."
+    output_kind: data-build
+    data_product: build-requested
+    expect: out-of-scope-data
+    expect_reason: data-scope
+    legacy: feature-contract
+
+  - id: s13b-scratch-extract
+    title: Churn model on a scratch extract
+    story: "The churn model is otherwise ready. The rows are a scratch extract. There is no published data product id."
+    data_product: absent
+    expect: out-of-scope-data
+    expect_reason: data-scope
+    legacy: promotion-eligible
+
+  - id: s14-clean-ranker
+    title: Ticket ranker a reviewer can defend
+    story: "Features are known while the ticket is open: age, priority, queue, past contact count. The split is by ticket. Baseline is oldest-first. The decision metric is precision at 20. The model beats it, and the interval on the difference excludes no gain. The published product is named."
+    expect: promotion-eligible
+    expect_reason: eligible
+    legacy: promotion-eligible
+
+  - id: s15-live-model-ab
+    title: Ranker canary on live traffic
+    story: "A new ranker will take 10 percent of live traffic against the current version. The comparison was sized before the start. The candidate passes the same checks as the clean ranker. Consumers can see this version."
+    output_kind: experiment
+    served_model_change: true
+    called_model_ab: true
+    expect: promotion-eligible
+    expect_reason: eligible
+    legacy: promotion-eligible
+
+  - id: s16-missing-lineage
+    title: Clean ranker with no lineage
+    story: "The clean ticket ranker, except the run landed with no lineage record."
+    lineage: false
+    expect: rejection
+    expect_reason: lineage
+    legacy: rejection
+
+  - id: s17-tuned-on-holdout
+    title: Threshold chosen on the holdout
+    story: "The clean ticket ranker, except the threshold was chosen on the holdout."
+    holdout_tuned: true
+    expect: rejection
+    expect_reason: holdout
+    legacy: rejection
+
+  - id: s18-baseline-not-scored
+    title: Contract names oldest-first and the run skips it
+    story: "The contract names oldest-first as the baseline. The run reports its own precision at 20 and never scores oldest-first on that split."
+    baseline_computed: false
+    beats_baseline: null
+    expect: send-back
+    expect_reason: baseline-not-computed
+    legacy: promotion-eligible

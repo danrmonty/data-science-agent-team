@@ -1,0 +1,7 @@
+# Partial plan. The batch path is chosen. No capability has an owner yet, so the next question is mandate.
+outcome_target: batch-inference
+goal: Finance wants next-day scores for which orders to review.
+features:
+  mandate:
+    decision_owner: FILL
+    evidence: FILL
