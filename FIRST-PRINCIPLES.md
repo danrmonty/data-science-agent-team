@@ -1,10 +1,10 @@
 # First principles
 
-This document specifies a model organization for machine learning and data science. It is the peer of the [data-engineering agent team](https://github.com/danrmonty/data-eng-agent-team). The published object here is a model version and the score it is allowed to serve. It is not a warehouse table.
+This document specifies a model organization for machine learning and data science. It is the peer of the [data-engineering-agent-team](https://github.com/danrmonty/data-engineering-agent-team). The published object here is a model version and the score it is allowed to serve. It is not a warehouse table.
 
 Keep this document with the [vocabulary library](library/README.md). Markdown defines the operating rules. Python checks term ownership, rollout chains, environment bindings, and recorded ticket traces. These programs do not train a model, move a registry alias, call an endpoint, or grant access. An external runtime must supply the agents, the tools, and the shared record store.
 
-A later rebuild that copies the [data-engineering tree](https://github.com/danrmonty/data-eng-agent-team) and renames gold to model will recreate the wrong gates. Start here.
+A later rebuild that copies the [data-engineering-agent-team](https://github.com/danrmonty/data-engineering-agent-team) and renames gold to model will recreate the wrong gates. Start here.
 
 ## 1. The job
 
@@ -146,9 +146,9 @@ These shapes are load-bearing. A rebuild may rename them only by changing the sc
 
 The five seats encode a split: estimand and problem frame, model build, platform placement, evaluation custody, and reliability. Collapsing them puts two jobs on one label.
 
-### 3.3 What this repository does not copy from the [data-engineering peer](https://github.com/danrmonty/data-eng-agent-team)
+### 3.3 What this repository does not copy from the [data-engineering-agent-team](https://github.com/danrmonty/data-engineering-agent-team)
 
-The [data-engineering peer](https://github.com/danrmonty/data-eng-agent-team)'s charge is a published number and the data product. This peer's charge is the decision: an analysis, a decision experiment, or a published model. Leave behind, unless a later customer outcome needs them as inputs from that other team:
+The [data-engineering-agent-team](https://github.com/danrmonty/data-engineering-agent-team)'s charge is a published number and the data product. This peer's charge is the decision: an analysis, a decision experiment, or a published model. Leave behind, unless a later customer outcome needs them as inputs from that other team:
 
 - Medallion layers, grain, served snapshots, and gold promotion.
 - A query plane that emits a governed warehouse number.

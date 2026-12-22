@@ -4,7 +4,7 @@ This repository specifies three teams for machine learning and data science. The
 
 The work answers a decision. The answer is an analysis, a decision experiment, or a served model. An analysis and a decision experiment publish a claim and do not move a model alias. A served model publishes a model version and the score that version is allowed to serve.
 
-The team uses data products that already exist. It does not build datasets, pipelines, or blessed tables. It is the peer of the [data-engineering agent team](https://github.com/danrmonty/data-eng-agent-team). That repository publishes a number and the data product. This one consumes them. Do not rename gold, grain, or freshness into this tree. The operating rules were written from [FIRST-PRINCIPLES.md](FIRST-PRINCIPLES.md).
+The team uses data products that already exist. It does not build datasets, pipelines, or blessed tables. It is the peer of the [data-engineering-agent-team](https://github.com/danrmonty/data-engineering-agent-team). That repository publishes a number and the data product. This one consumes them. Do not rename gold, grain, or freshness into this tree. The operating rules were written from [FIRST-PRINCIPLES.md](FIRST-PRINCIPLES.md).
 
 The Markdown files define the rules. The Python programs check term ownership, rollout chains, environment records, and recorded ticket actions. They do not train a model, move a registry alias, call an endpoint, or change access. An external runtime must supply the agents, the tools, and the shared record store (the **blackboard**).
 
