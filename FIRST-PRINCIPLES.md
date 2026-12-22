@@ -1,6 +1,6 @@
 # First principles
 
-This document specifies a model organization for machine learning and data science. It is the peer of the [data-engineering-agent-team](https://github.com/danrmonty/data-engineering-agent-team). The published object here is a model version and the score it is allowed to serve. It is not a warehouse table.
+This document specifies a model organization for machine learning and data science. It is the peer of the [data-engineering-agent-team](https://github.com/danrmonty/data-engineering-agent-team) and the [data-governance-agent-team](https://github.com/danrmonty/data-governance-agent-team). The published object here is a model version and the score it is allowed to serve. It is not a warehouse table, and it is not a governance artifact.
 
 Keep this document with the [vocabulary library](library/README.md). Markdown defines the operating rules. Python checks term ownership, rollout chains, environment bindings, and recorded ticket traces. These programs do not train a model, move a registry alias, call an endpoint, or grant access. An external runtime must supply the agents, the tools, and the shared record store.
 
@@ -155,6 +155,7 @@ The [data-engineering-agent-team](https://github.com/danrmonty/data-engineering-
 - The 40-station map as a release gate. This repository keeps a shorter maturity list in [cover a use case](skills/cover-use-case.md). It is not a gate.
 - Feature-store, registry, and serving products as required installs. The contracts are required. The products are parameters.
 - Dataset construction, feature pipelines, and blessed tables. The data team publishes those. This team names a published data product and uses it.
+- Policies, standards, ownership, metric governance, and privacy compliance. Those artifacts belong to the [data-governance-agent-team](https://github.com/danrmonty/data-governance-agent-team).
 
 ## 4. Capability layers
 
