@@ -14,6 +14,8 @@ python3 -m rollout.platform
 
 A skip, a blank, and `FILL` are not evidence. A finished interview is not a release.
 
+Before enabling live tools, follow [secure deployment](security.md). It binds the reviewed instruction revision, task identities, tool allowlists, approvals, network egress, and audit records outside the model's context. The three team builds remain independently deployable; a selected team receives no unlisted capability from another team.
+
 The [example checkpoint](deployment.example.yaml) is a partial batch-score plan. Its next question is the mandate question.
 
 Batch inference is the default model path. `realtime-inference` is not on that chain. `online-learning` is not on that chain. `support-runbooks` does not include a training job. `decision-analysis` does not include a training job, a registry, or a serving path. A request to build a dataset is not a chain.

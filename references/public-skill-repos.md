@@ -8,7 +8,7 @@ gh api repos/OWNER/REPO --jq '{stars:.stargazers_count,pushed:.pushed_at,license
 
 A skill repo here means a public collection of [Agent Skills](https://agentskills.io/) (`SKILL.md` files an agent loads for one task). Course lists and library tutorials are a different kind of repository and are not in this note.
 
-Read a skill before copying it into this tree. A popular pack does not grant a seat, a gate, or a write in this repository.
+Read a skill before copying it into this tree. A popular pack does not grant a seat, a gate, or a write in this repository. Pin the reviewed source revision, inspect scripts and nested instructions before execution, and load the copied skill as untrusted procedure rather than trusted system policy. Follow [secure deployment](../rollout/security.md) before enabling its tools or network access.
 
 Three procedures from the packs below are already local skills: [read the published product](../skills/read-product.md), [frame the decision](../skills/frame-decision.md), and [score a candidate](../skills/score-candidate.md). The source files stay in those packs.
 

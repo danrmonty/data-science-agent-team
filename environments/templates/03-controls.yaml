@@ -4,3 +4,8 @@ online_learning_promise: FILL
 prediction_plane: FILL
 cost_limit: FILL
 row_limit: FILL
+approved_template_digest: FILL
+tool_policy: FILL
+approval_channel: FILL
+audit_log: FILL
+egress_allowlist: FILL

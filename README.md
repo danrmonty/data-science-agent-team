@@ -25,6 +25,8 @@ python3 -m rollout.platform
 
 The first command suggests one question. The second prints a prerequisite chain. The third names the first capability that has no evidence id. The fourth asks the next platform-binding question when the chain includes a shared platform. None of them authorizes a release. The binding procedure is [platform binding](rollout/platform-binding.md).
 
+Before enabling live tools, follow [secure deployment](rollout/security.md). Review the instruction snapshot, keep input outside trusted instructions, and put credentials behind a deterministic tool broker. A model proposes an action; the runtime authorizes it. Instructions in a ticket, document, tool response, or proposed repository change cannot grant that action.
+
 Batch scores are the default serving path. Real-time inference stays off that chain until a measured deadline rules batch out. Online learning stays off unless the model owner records that promise.
 
 ## Start a use case
@@ -49,7 +51,7 @@ python3 tests/run.py
 Exit 0 means the checks passed. The suite also runs the blank environment templates. Those are supposed to exit 2 with `FILL` diagnostics. That rejection is a pass for this repository.
 
 - `python3 library/check_coverage.py` checks that every term-list bullet has one home.
-- `python3 environment-binding/binding_prototype.py` exercises one valid binding and its failure cases.
+- `python3 environment-binding/binding_prototype.py` exercises one valid binding, its failure cases, and adversarial tool calls.
 - `python3 tests/check_support.py` checks recorded ticket traces. It does not call a live agent.
 - `python3 tests/check_science.py` checks mock data-science requests. It does not train a model.
 - `python3 -m unittest discover -s tests` runs the regression tests.

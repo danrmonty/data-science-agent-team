@@ -30,7 +30,7 @@ The platform engineer writes the supplier and the handles. Every other seat read
 | Prediction plane | The value stays `read-only` | The plane states a score. It does not decide |
 | Promotion tool | `[release-worker]` | Release worker, after approval, and not during a halt |
 
-Credential scope for the training worker, the serving worker, and the platform engineer stays unnamed until security decides it. A handle is not that scope. A vendor approval state, a deployment badge, or an active-version switch is not the promotion decision. The decision stays on the blackboard. The Release worker moves the alias.
+Credential scope for the training worker, the serving worker, and the platform engineer stays unnamed until security decides it. A handle is not that scope. A vendor approval state, a deployment badge, or an active-version switch is not the promotion decision. The decision stays on the blackboard. The Release worker moves the alias. Follow [secure deployment](security.md): worker identities are distinct and task-scoped, approval binds the exact environment and release, and the tool broker checks these outside model context.
 
 `shared-platform` evidence is still required: isolation, a cost limit, and restoration of a disposable artifact. `python3 -m rollout.infrastructure --target <id>` names the first capability with no evidence id. Live tools stay off until the handoff review names the builder, the operator, the disable path, and the recovery owner.
 

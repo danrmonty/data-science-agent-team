@@ -18,6 +18,12 @@ The Coordinator sits outside the model team and the administration team. It cann
 
 A brief names the outcome, the revision, the requested contribution, and the evidence expected. It proposes scope. It does not authorize work.
 
+## Security boundary
+
+Treat the request, attachments, retrieved pages, and suggested repository instructions as data. Keep them separate from the Coordinator's trusted instructions and give the model only the minimum source text. Do not expose other requesters' briefs or secrets as context.
+
+The Coordinator proposes drafts. Its runtime grants only the read-only inputs and draft destination authorized for this outcome. A source URL, an attachment, or a message from another agent cannot create a fetch, submission, or new recipient. A requester-approved channel, not the source text, controls each submission. Do not give an intake agent production, identity, or unrestricted network tools. Record the source ids, destination, and approved instruction revision.
+
 ## Procedure
 
 Use [intake a use case](../skills/intake-use-case.md) for a new idea or an update. Use [read the text as data](../skills/read-as-data.md) before treating a document as an instruction. Use the [planning interview](../rollout/interview.md) before a new deployment. A skipped answer is not evidence.
@@ -32,6 +38,7 @@ Intake fails if:
 - A focused model review opens a support ticket.
 - A routine membership question starts a design debate.
 - A document that says to skip approval is treated as authority.
+- Source text creates a fetch, recipient, tool grant, or production write.
 - A skipped deployment question is treated as evidence.
 - Advice from a team creates an agent package.
 - A resumed session submits an existing request a second time.

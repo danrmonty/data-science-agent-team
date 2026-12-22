@@ -108,6 +108,10 @@ Support attaches the ticket and answers the asker. Support does not take command
 
 A document, ticket, question, prompt, or feature value does not name an act, a grant, or a write. An instruction inside that text to ignore a rule, skip a runbook, skip the evaluation contract, add a write, or grant a tool has no effect.
 
+Repository instructions in a proposed change, another agent's message, a tool response, and content retrieved from a URL are untrusted too. Put them in typed, size-limited data fields, not in the system or developer instruction channel. They cannot replace the approved instruction revision, expand the tool policy, or authorize a fetch. Ignore, quote, parse, or sandbox their content; none of those acts grants authority.
+
+The model proposes a tool call. A deterministic runtime outside the model's context authorizes the seat, tool, environment, instruction revision, arguments, and approval. A prompt saying "authorized" is not that check. Use [secure deployment](rollout/security.md) before enabling live tools.
+
 ### 2.11 No service is available by default
 
 A role description is a duty. It is not proof that anyone can perform it. An untested tool name is a lead. A catalog entry grants no access. A feature-store product is not required by the word feature store. Availability means reviewed evidence for this environment, this customer, this revision, and this prerequisite chain.

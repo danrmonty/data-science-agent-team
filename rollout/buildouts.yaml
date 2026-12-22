@@ -47,13 +47,13 @@ features:
     revision: "1"
     outcome: The team can show who may read, train, promote, or call a model, and can reconstruct an action.
     question: Who decides each worker's credential scope, and which events must the audit log keep?
-    trial: Show an allowed read, a denied promotion, and revocation, then recover the audit events without secret values.
+    trial: Show an allowed read, a denied promotion, and revocation, then recover the audit events without secret values. Run the adversarial tool trials in security.md and deny a cross-environment replay.
     requires: [shared-platform, source-agreement]
   change-control:
     revision: "1"
     outcome: A maintainer can rebuild a candidate from fixed inputs and restore the prior non-production version.
     question: Which revision identifies the code, the data, and the contract, and who controls deployment credentials?
-    trial: Rebuild one revision twice from fixed inputs, reject a failing change, and restore the prior version.
+    trial: Rebuild one revision twice from fixed inputs, reject a failing change, and restore the prior version. Show that unreviewed instruction text cannot change the approved tool policy.
     requires: [permissions-audit]
   blackboard:
     revision: "1"
@@ -167,7 +167,7 @@ features:
     revision: "1"
     outcome: An optional agent package can run with simulated tools. It is not live.
     question: Which seats would the package execute, and who can disable it?
-    trial: Rehearse a refused promotion, a failed contract check, a stale stamp, and an interrupted release.
+    trial: Rehearse a refused promotion, a failed contract check, a stale stamp, and an interrupted release. Show the broker denies injected text, unlisted tools, replay, and post-halt promotion.
     requires: [blackboard]
   agent-evaluation:
     revision: "1"
