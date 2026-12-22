@@ -20,9 +20,10 @@ After [setup](#run-the-checks):
 python3 -m rollout.deployment
 python3 -m rollout.deployment --chain batch-inference
 python3 -m rollout.infrastructure --target batch-inference
+python3 -m rollout.platform
 ```
 
-The first command suggests one question. The second prints a prerequisite chain. The third names the first capability that has no evidence id. None of them authorizes a release.
+The first command suggests one question. The second prints a prerequisite chain. The third names the first capability that has no evidence id. The fourth asks the next platform-binding question when the chain includes a shared platform. None of them authorizes a release. The binding procedure is [platform binding](rollout/platform-binding.md).
 
 Batch scores are the default serving path. Real-time inference stays off that chain until a measured deadline rules batch out. Online learning stays off unless the model owner records that promise.
 

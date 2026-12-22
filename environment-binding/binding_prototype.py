@@ -14,8 +14,13 @@ EXAMPLE = {
     "environment_id": "example-prod",
     "model_owner": "model-owner-1",
     "administration_owner": "admin-owner-1",
+    "platform_supplier": "example-platform",
     "prod_artifact_store": "secret://artifact/prod",
     "nonprod_artifact_store": "secret://artifact/nonprod",
+    "experiment_tracker": "secret://tracker/example",
+    "model_registry": "secret://registry/example",
+    "evaluation_store": "secret://evaluation/example",
+    "scoring_path": "secret://scoring/example",
     "promotion_tool_holders": ["release-worker"],
     "online_learning": "off",
     "online_learning_promise": "FILL",
@@ -31,14 +36,35 @@ def validate(record: dict) -> list[str]:
         "environment_id",
         "model_owner",
         "administration_owner",
+        "platform_supplier",
         "prod_artifact_store",
         "nonprod_artifact_store",
+        "experiment_tracker",
+        "model_registry",
+        "evaluation_store",
+        "scoring_path",
         "promotion_tool_holders",
         "online_learning",
     ):
         if key not in record:
             errors.append(f"MISSING {key}")
-    for key in ("prod_artifact_store", "nonprod_artifact_store"):
+    supplier = record.get("platform_supplier")
+    if isinstance(supplier, str) and supplier != "FILL":
+        if (
+            supplier.strip().lower() in {"", "skip", "not sure", "pause"}
+            or supplier.startswith("secret://")
+            or SECRET.search(supplier)
+        ):
+            errors.append("SUPPLIER")
+    elif supplier not in {None, "FILL"}:
+        errors.append("SUPPLIER")
+    for key in (
+        "prod_artifact_store",
+        "nonprod_artifact_store",
+        "experiment_tracker",
+        "model_registry",
+        "evaluation_store",
+    ):
         value = record.get(key)
         if not isinstance(value, str):
             errors.append(f"HANDLE {key}")
@@ -49,6 +75,13 @@ def validate(record: dict) -> list[str]:
             errors.append(f"HANDLE {key}")
         if SECRET.search(value):
             errors.append(f"SECRET {key}")
+    scoring = record.get("scoring_path")
+    scoring_none = isinstance(scoring, str) and scoring.strip().lower() == "none"
+    if isinstance(scoring, str) and scoring != "FILL" and not scoring_none:
+        if not scoring.startswith("secret://") or SECRET.search(scoring):
+            errors.append("HANDLE scoring_path")
+    elif scoring not in {None, "FILL"} and not scoring_none:
+        errors.append("HANDLE scoring_path")
     blob = repr(record)
     if SECRET.search(blob):
         errors.append("SECRET inlined")
@@ -75,6 +108,8 @@ def mutants() -> dict[str, dict]:
         "steward_promotes": {"promotion_tool_holders": ["evaluation-steward"]},
         "online_learning_on": {"online_learning": "on", "online_learning_promise": "FILL"},
         "prediction_plane_writes": {"prediction_plane": "read-write"},
+        "vendor_promotes": {"promotion_tool_holders": ["sagemaker-model-registry"]},
+        "supplier_secret": {"platform_supplier": "password=hunter2"},
     }
     built = {}
     for name, changes in specs.items():

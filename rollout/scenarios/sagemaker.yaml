@@ -1,0 +1,20 @@
+# Worked binding. Not this environment's configuration. A supplier name is not evidence.
+environment_id: scenario-sagemaker
+model_owner: model-owner-1
+administration_owner: admin-owner-1
+sponsor: sponsor-1
+platform_supplier: Amazon SageMaker
+prod_artifact_store: secret://sagemaker/prod-artifact-store
+nonprod_artifact_store: secret://sagemaker/nonprod-artifact-store
+evaluation_store: secret://sagemaker/evaluation-store
+blackboard: secret://blackboard/scenario-sagemaker
+experiment_tracker: secret://sagemaker/experiment-tracker
+model_registry: secret://sagemaker/model-package-group
+scoring_path: secret://sagemaker/batch-transform
+promotion_tool_holders:
+  - release-worker
+online_learning: "off"
+online_learning_promise: FILL
+prediction_plane: read-only
+cost_limit: FILL
+row_limit: FILL

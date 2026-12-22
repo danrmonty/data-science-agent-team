@@ -1,0 +1,20 @@
+# Worked binding. Not this environment's configuration. A supplier name is not evidence.
+environment_id: scenario-dataiku
+model_owner: model-owner-1
+administration_owner: admin-owner-1
+sponsor: sponsor-1
+platform_supplier: Dataiku
+prod_artifact_store: secret://dataiku/prod-artifact-store
+nonprod_artifact_store: secret://dataiku/nonprod-artifact-store
+evaluation_store: secret://dataiku/evaluation-store
+blackboard: secret://blackboard/scenario-dataiku
+experiment_tracker: secret://dataiku/experiment-tracking
+model_registry: secret://dataiku/model-registry
+scoring_path: secret://dataiku/batch-scores
+promotion_tool_holders:
+  - release-worker
+online_learning: "off"
+online_learning_promise: FILL
+prediction_plane: read-only
+cost_limit: FILL
+row_limit: FILL

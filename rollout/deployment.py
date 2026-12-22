@@ -40,10 +40,17 @@ def next_question(plan: dict) -> str:
         row = recorded.get(name) or {}
         if not filled(row.get("decision_owner")):
             return features[name]["question"]
-    return (
+    close = (
         "The handoff review is next. Name the builder, the operator, the disable path, "
         "and the recovery owner. This interview does not authorize a release."
     )
+    if "shared-platform" in chain(target, features):
+        return (
+            "Bind the platform before the handoff review. "
+            "python3 -m rollout.platform prints the next binding question. "
+            + close
+        )
+    return close
 
 
 def main() -> int:

@@ -1,0 +1,20 @@
+# Worked binding. Not this environment's configuration. A supplier name is not evidence.
+environment_id: scenario-datarobot
+model_owner: model-owner-1
+administration_owner: admin-owner-1
+sponsor: sponsor-1
+platform_supplier: DataRobot
+prod_artifact_store: secret://datarobot/prod-artifact-store
+nonprod_artifact_store: secret://datarobot/nonprod-artifact-store
+evaluation_store: secret://datarobot/evaluation-store
+blackboard: secret://blackboard/scenario-datarobot
+experiment_tracker: secret://datarobot/workbench-experiment
+model_registry: secret://datarobot/registered-model
+scoring_path: secret://datarobot/deployment
+promotion_tool_holders:
+  - release-worker
+online_learning: "off"
+online_learning_promise: FILL
+prediction_plane: read-only
+cost_limit: FILL
+row_limit: FILL

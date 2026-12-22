@@ -11,6 +11,7 @@ Load a skill only on its trigger.
 - [Cite the record](cite-record.md) before a support claim, a fulfillment, a packet, or a lineage pointer.
 - [Bind one evaluation](bind-evaluation.md) before a reply names a metric or a score.
 - [Plan a deployment](../rollout/interview.md) before a new outcome or a change to a live model.
+- [Bind the platform](../rollout/platform-binding.md) when that chain includes shared-platform.
 - [Cover a use case](cover-use-case.md) when judging maturity. The list is not a release gate.
 
 ## Intake

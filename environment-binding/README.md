@@ -1,6 +1,6 @@
 # Environment binding
 
-Agents read filled environment records. They do not read this note as configuration.
+Agents read filled environment records. They do not read this note as configuration. When the chain includes shared-platform, the record names one platform supplier. Every seat on that chain reads the same name and the handle for the record it already writes.
 
 Copy [environments/templates](../environments/templates/README.md) for one environment. Replace each `FILL`. Use `secret://` handles. Production and non-production artifact stores are different handles. Only the Release worker holds the promotion tool. Online learning stays `off` unless a promise id is recorded. The prediction plane is read-only.
 

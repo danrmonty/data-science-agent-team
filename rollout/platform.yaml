@@ -1,0 +1,11 @@
+# Binding checkpoint. FILL is not a handle. A supplier name is not evidence. This file is not an approval.
+needed: FILL
+platform_supplier: FILL
+prod_artifact_store: FILL
+nonprod_artifact_store: FILL
+experiment_tracker: FILL
+model_registry: FILL
+evaluation_store: FILL
+scoring_path: FILL
+prediction_plane: FILL
+promotion_tool_holders: FILL

@@ -215,7 +215,7 @@ No training job, no feature pipeline, no registry, and no serving path. The resu
 | Record | Writer | Notes |
 | --- | --- | --- |
 | Environment identity and guardrails | Model owner | Cost limit, row limit, online-learning flag |
-| Artifact stores, tracker, registry placement | Platform Engineer | Secret handles only. Production and non-production stores differ |
+| Artifact stores, tracker, registry placement, supplier | Platform Engineer | Secret handles only. The supplier is a name. Production and non-production stores differ. The name is not evidence |
 | Evaluation contract and model card | Evaluation steward, after the owner | Definitions, not weights |
 | Feature contract proposal | Architect | Selects published features. Does not create the data product. Owner approves a consumer-visible change |
 | Training lineage | Training worker, when the run lands | Reliability Engineer reads it and does not write it |
@@ -233,7 +233,7 @@ No training job, no feature pipeline, no registry, and no serving path. The resu
 2. Rewrite the three builds from section 13 if the seats change. Change the scope notes first.
 3. Keep fixtures that fail when a gate is skipped, a seat is added, a packet is renamed, or a support reply states a score.
 4. Name the first customer outcome and the two owners. Start the planning interview.
-5. Bind the environment. Copy the templates. Leave undecided credential scopes unassigned.
+5. Bind the environment. Copy the templates. Leave undecided credential scopes unassigned. When the chain includes shared-platform, record the supplier and the handles the seats read.
 6. Prove the smallest capability chain. Record scoped evidence. Hold dependent work.
 7. Walk a normal case, a refusal, and a failure with people before any agent package.
 8. Build agents only for selected teams. Keep the package disabled until the handoff review.
@@ -293,7 +293,7 @@ Ask, in order, and skip what the requester cannot yet supply:
 1. Outcome, first customer, and success measure.
 2. The smallest capability chain.
 3. For each selected capability: trigger, result, failure, trial, lead, operator, and decision owner.
-4. The target environment.
+4. The target environment. When the chain includes shared-platform, bind that platform before the handoff review. `python3 -m rollout.platform` prints one binding question. A supplier name is not evidence. `support-runbooks` and `decision-analysis` do not take this step.
 5. Which tasks need an agent, and which tasks people keep.
 6. For each selected team: roles and builder.
 7. Pilot audience, stop condition, and fallback owner.
@@ -405,7 +405,7 @@ The owner has one agent report, the Supervisor. The Supervisor's span is five st
 | Supervisor | Routing, spawning, timeout, retry, loop caps, blackboard decision records including dissent, one delay notice to the owner | Weight writes, invented metrics, a third contract, incident command, replies to the support asker |
 | Architect | Estimand, decision, baseline, output kind, which published features a served model uses, serving proposal | Promotion, registry apply, incident command, a dataset build, a feature pipeline |
 | Model developer | Training runs, evaluation implementation, first-pass review of leakage, the baseline, and the decision metric | Changes to the evaluation contract, the promotion tool, incident command |
-| Platform Engineer | Job placement on the existing platform, registry mechanics, cost limits, training and serving runtimes | Incident command, the promotion decision, identity apply, a data pipeline, a blessed dataset |
+| Platform Engineer | Job placement on the existing platform, the supplier name, registry mechanics, cost limits, training and serving runtimes | Incident command, the promotion decision, identity apply, a data pipeline, a blessed dataset |
 | Evaluation steward | Evaluation store, model card, spawn of the prediction plane and the serving worker, version announcement after promotion | The promotion tool, a halt of promotion, a threshold the owner has not set |
 | Reliability Engineer | Monitors, drift disposition, the error-budget halt, incident command | Lineage writes, the promotion tool, the evaluation contract |
 

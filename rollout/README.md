@@ -7,9 +7,10 @@ python3 -m rollout.deployment
 python3 -m rollout.deployment --chain batch-inference
 python3 -m rollout.deployment --draft --target support-runbooks
 python3 -m rollout.infrastructure --target batch-inference
+python3 -m rollout.platform
 ```
 
-`deployment` prints one next question from [deployment.yaml](deployment.yaml). `--draft` prints a blank plan and does not write it. `--chain` prints prerequisites for one outcome. `infrastructure` names the first capability in that chain with no evidence id.
+`deployment` prints one next question from [deployment.yaml](deployment.yaml). `--draft` prints a blank plan and does not write it. `--chain` prints prerequisites for one outcome. `infrastructure` names the first capability in that chain with no evidence id. `platform` prints one binding question from [platform.yaml](platform.yaml). The procedure is [platform binding](platform-binding.md).
 
 A skip, a blank, and `FILL` are not evidence. A finished interview is not a release.
 

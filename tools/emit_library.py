@@ -819,7 +819,7 @@ NOTES = [
     seat(
         "platform-engineer",
         "platform engineer",
-        "job placement on the existing platform, registry mechanics, cost limits, and the training and serving runtimes. ",
+        "job placement on the existing platform, the supplier name in the environment record, registry mechanics, cost limits, and the training and serving runtimes. A supplier name is not evidence. ",
         "incident command, the promotion decision, identity apply, a data pipeline, or a blessed dataset. Shared storage and shared compute stay with the platform provider. ",
     ),
     seat(

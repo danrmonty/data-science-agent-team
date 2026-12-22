@@ -4,3 +4,4 @@ evaluation_store: FILL
 blackboard: FILL
 experiment_tracker: FILL
 model_registry: FILL
+scoring_path: FILL

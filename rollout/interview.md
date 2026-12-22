@@ -23,4 +23,6 @@ Map the answer to the smallest chain:
 
 Recommend no model when a checklist, a report, or the data-engineering peer's published number would answer the decision. When the work is an analysis or a decision experiment, use `decision-analysis`. Do not start `batch-inference` for that work. Say that the recommendation is not a commitment.
 
+When the chain includes `shared-platform`, bind that platform before the handoff review. The procedure is [platform binding](platform-binding.md). The helper is `python3 -m rollout.platform`. It writes nothing. A supplier name is not evidence. `support-runbooks` and `decision-analysis` do not take this step.
+
 On pause, return the five-line status. The helper that prints the next question is `python3 -m rollout.deployment`. It writes nothing.

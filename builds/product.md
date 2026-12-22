@@ -13,7 +13,7 @@ Five [standing seats](../library/data-sci/in-force/standing-seat.md). One [model
 | Supervisor | Routing, spawning, blackboard decision records, one delay notice to the owner | Weight writes, invented metrics, incident command |
 | [Architect](../library/data-sci/in-force/architect.md) | Estimand, decision, baseline, output kind, which published features a served model uses, serving proposal | Promotion, registry apply, a dataset build, a feature pipeline |
 | [Model developer](../library/data-sci/in-force/model-developer.md) | Training, evaluation implementation, first-pass review of leakage, the baseline, and the decision metric | Contract changes, the promotion tool |
-| [Platform Engineer](../library/data-sci/in-force/platform-engineer.md) | Job placement on the existing platform, registry mechanics, cost | Incident command, the promotion decision, identity apply, a data pipeline |
+| [Platform Engineer](../library/data-sci/in-force/platform-engineer.md) | Job placement on the existing platform, the supplier name, registry mechanics, cost | Incident command, the promotion decision, identity apply, a data pipeline |
 | [Evaluation steward](../library/data-sci/in-force/evaluation-steward.md) | Evaluation store, model card, prediction plane, serving worker, version announcement after promotion | Promotion tool, halt, an unapproved threshold change |
 | [Reliability Engineer](../library/data-sci/in-force/reliability-engineer.md) | Monitors, quarantine disposition, error-budget halt, incident command | Lineage writes, promotion tool, the evaluation contract |
 
