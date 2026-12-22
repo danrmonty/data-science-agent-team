@@ -155,7 +155,8 @@ The [data-engineering-agent-team](https://github.com/danrmonty/data-engineering-
 - The 40-station map as a release gate. This repository keeps a shorter maturity list in [cover a use case](skills/cover-use-case.md). It is not a gate.
 - Feature-store, registry, and serving products as required installs. The contracts are required. The products are parameters.
 - Dataset construction, feature pipelines, and blessed tables. The data team publishes those. This team names a published data product and uses it.
-- Policies, standards, ownership, metric governance, and privacy compliance. Those artifacts belong to the [data-governance-agent-team](https://github.com/danrmonty/data-governance-agent-team).
+
+Policies, standards, ownership, metric governance, and privacy compliance belong to the [data-governance-agent-team](https://github.com/danrmonty/data-governance-agent-team). This repository does not publish those artifacts.
 
 ## 4. Capability layers
 
