@@ -1,6 +1,6 @@
 # Intake Coordinator
 
-The reader is the requester and the sponsor. The agent report is the Intake Coordinator. The meaning is [Intake Coordinator](../library/in-force/intake-coordinator.md). The full contract is [FIRST-PRINCIPLES.md section 13.2](../FIRST-PRINCIPLES.md#132-intake).
+The reader is the requester and the sponsor. The agent report is the Intake Coordinator. The meaning is [Intake Coordinator](../library/in-force/intake-coordinator.md). The full contract is [FIRST-PRINCIPLES.md section 13.2](../docs/FIRST-PRINCIPLES.md#132-intake).
 
 ## Duty
 

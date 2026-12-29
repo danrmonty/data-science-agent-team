@@ -27,4 +27,4 @@ The evaluation steward holds the evaluation store, the model card, and the spawn
 
 ## Source
 
-section 13 of FIRST-PRINCIPLES.md. The five-seat split is the peer of the data-engineering product star, retargeted to model work.
+section 13 of docs/FIRST-PRINCIPLES.md. The five-seat split is the peer of the data-engineering product star, retargeted to model work.

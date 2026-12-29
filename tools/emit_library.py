@@ -149,7 +149,7 @@ def seat(note_id: str, label: str, holds: str, refuses: str) -> dict:
             "A tool name does not create this seat.",
             "A recognized algorithm name does not create this seat.",
         ],
-        "Source: section 13 of FIRST-PRINCIPLES.md. The five-seat split is the peer of the data-engineering product star, retargeted to model work.",
+        "Source: section 13 of docs/FIRST-PRINCIPLES.md. The five-seat split is the peer of the data-engineering product star, retargeted to model work.",
         distinguishes=["standing-seat", "model-owner"],
     )
 
