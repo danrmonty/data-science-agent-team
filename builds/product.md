@@ -1,6 +1,6 @@
 # Model team
 
-The reader is the [model owner](../library/data-sci/in-force/model-owner.md). The agent report is the Supervisor. The contract is [FIRST-PRINCIPLES.md section 13.3](../FIRST-PRINCIPLES.md#133-model-team).
+The reader is the [model owner](../library/data-sci/in-force/model-owner.md). The agent report is the Supervisor. The contract is [FIRST-PRINCIPLES.md section 13.3](../docs/FIRST-PRINCIPLES.md#133-model-team).
 
 The owner holds the task and label, including the [estimand](../library/data-sci/in-force/estimand.md), the [evaluation contract](../library/data-sci/in-force/evaluation-contract.md), the [training-serving contract](../library/data-sci/in-force/training-serving-contract.md), [consumer commitments](../library/data-sci/in-force/consumer-commitment.md), service objectives, immutability of a served version, online-learning permission, and every [human gate](../library/data-sci/in-force/human-gate.md). The owner does not fulfill tickets, apply identity, or command an incident.
 

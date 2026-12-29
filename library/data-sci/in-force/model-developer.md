@@ -27,4 +27,4 @@ The model developer holds training runs, the evaluation implementation, and firs
 
 ## Source
 
-section 13 of FIRST-PRINCIPLES.md. The five-seat split is the peer of the data-engineering product star, retargeted to model work.
+section 13 of docs/FIRST-PRINCIPLES.md. The five-seat split is the peer of the data-engineering product star, retargeted to model work.

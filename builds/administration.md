@@ -1,6 +1,6 @@
 # Administration team
 
-The reader is the administration owner. The agent report is the administration supervisor. The contract is [FIRST-PRINCIPLES.md section 13.4](../FIRST-PRINCIPLES.md#134-administration).
+The reader is the administration owner. The agent report is the administration supervisor. The contract is [FIRST-PRINCIPLES.md section 13.4](../docs/FIRST-PRINCIPLES.md#134-administration).
 
 The owner sets the [on-call rotation](../library/support/in-force/on-call-rotation.md) and makes every [administration decision](../library/support/in-force/administration-decision.md). Primary on-call is that shift's T1. Secondary on-call is that shift's T2. The rotation does not add a seat.
 

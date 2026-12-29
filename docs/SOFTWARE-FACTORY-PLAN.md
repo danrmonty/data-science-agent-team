@@ -18,7 +18,7 @@ Each goal below is an end state. A goal is done only when its row in section 3 p
 | Id | End state | Why it is measurable |
 | --- | --- | --- |
 | G1 | `python3 tests/run.py` fails when `tools/emit_library.py` would change any file under `library/`. | Exit code and a diff of generated files. |
-| G2 | `python3 tests/run.py` fails when a `FIRST-PRINCIPLES.md` section 13.2, 13.3, or 13.4 evaluation-failure bullet is absent from `builds/intake.md`, `builds/product.md`, or `builds/administration.md`. | Exit code and a named missing bullet. |
+| G2 | `python3 tests/run.py` fails when a `docs/FIRST-PRINCIPLES.md` section 13.2, 13.3, or 13.4 evaluation-failure bullet is absent from `builds/intake.md`, `builds/product.md`, or `builds/administration.md`. | Exit code and a named missing bullet. |
 | G3 | Support, template, and infrastructure checkers fail closed. Empty traces, a T2 claim with no record id, a mixed ticket with one fulfillment, a refused packet resent under a new name, a missing `--dir`, and missing chain evidence each produce a non-zero exit. | Exit code and a named diagnostic. |
 | G4 | An agent that opens the repository can load a short `AGENTS.md` that names the load order and `python3 tests/run.py`, and that file does not add a seat, a gate, or a write. | File exists. Coverage and the suite still exit 0. |
 | G5 | Science fixtures reject a missing promised fairness slice and a missing required calibration report. Intake fixtures cover every section 13.2 evaluation failure. The seven required runbooks exist as files and have traces. | `python3 tests/check_science.py`, a new intake checker, and support traces exit 0. Mutants fail. |
@@ -32,7 +32,7 @@ G1–G3 are the first lock. G7 is the runtime path. G8 is the merge boundary for
 
 Each PR is independent. A later PR starts only after the previous PR is on `main`. No PR in this roadmap enables live tools, writes a production alias, or invents credential scope.
 
-`SOFTWARE-FACTORY-PLAN.md` itself is not part of those PRs. After this plan PR merges, later PRs implement the work.
+`docs/SOFTWARE-FACTORY-PLAN.md` itself is not part of those PRs. After this plan PR merges, later PRs implement the work.
 
 ### PR 1 — Fail-closed specification gate
 
@@ -51,7 +51,7 @@ Each PR is independent. A later PR starts only after the previous PR is on `main
 **Does**
 
 1. Lock the generator. After a temporary emit of `tools/emit_library.py`, `library/` must match the committed tree. CI fails on drift.
-2. Lock section 13 to the builds. Every evaluation-failure bullet in `FIRST-PRINCIPLES.md` sections 13.2, 13.3, and 13.4 must appear in the matching build. Restore any bullet the current builds omit, including the intake bullet `A refusal stops unrelated work.`
+2. Lock section 13 to the builds. Every evaluation-failure bullet in `docs/FIRST-PRINCIPLES.md` sections 13.2, 13.3, and 13.4 must appear in the matching build. Restore any bullet the current builds omit, including the intake bullet `A refusal stops unrelated work.`
 3. Fail closed in `tests/check_support.py`:
    - zero traces
    - a T2 claim with no record id
@@ -64,7 +64,7 @@ Each PR is independent. A later PR starts only after the previous PR is on `main
 **Does not touch**
 
 - `library/` note text, except a generator lock that proves the current emit is a no-op
-- `FIRST-PRINCIPLES.md` meaning
+- `docs/FIRST-PRINCIPLES.md` meaning
 - `skills/`
 - `AGENTS.md`
 - science scenario content, except a later PR
@@ -92,7 +92,7 @@ Each PR is independent. A later PR starts only after the previous PR is on `main
 
 **Does**
 
-1. Add `AGENTS.md`. Load order: `FIRST-PRINCIPLES.md`, the matching build, `skills/resolve-label.md`, then the skill for the trigger. Required command: `python3 tests/run.py`. The file adds no seat, gate, or write.
+1. Add `AGENTS.md`. Load order: `docs/FIRST-PRINCIPLES.md`, the matching build, `skills/resolve-label.md`, then the skill for the trigger. Required command: `python3 tests/run.py`. The file adds no seat, gate, or write.
 2. Document `python3 tools/emit_library.py` so an agent edits the generator, then regenerates, rather than hand-editing generated notes.
 3. Add science scenarios for a missing promised fairness slice and a missing required calibration report. Extend `decide()` only as far as those two gates.
 4. Add intake fixtures for every section 13.2 evaluation failure.
@@ -130,7 +130,7 @@ Each PR is independent. A later PR starts only after the previous PR is on `main
 **Does not touch**
 
 - live model registries, ticket systems, or identity providers
-- `FIRST-PRINCIPLES.md` promises
+- `docs/FIRST-PRINCIPLES.md` promises
 - support fulfillment tools
 - GitHub branch protection
 
@@ -151,7 +151,7 @@ The harness command exits 0 on the clean fixture and writes the named artifacts.
 
 1. Keep the existing pinned Actions and read-only contents permission.
 2. Add a pull-request template that records: suite result, mutant result, author, reviewer, and whether the diff changes a promise, an evaluation gate, a human gate, or a promotion rule.
-3. Add CODEOWNERS for `FIRST-PRINCIPLES.md`, `builds/`, `skills/route-act.md`, `skills/review-candidate.md`, and `library/data-sci/in-force/`.
+3. Add CODEOWNERS for `docs/FIRST-PRINCIPLES.md`, `builds/`, `skills/route-act.md`, `skills/review-candidate.md`, and `library/data-sci/in-force/`.
 4. Document the human steps that files cannot perform: enable branch protection on `main`, require `Repository checks`, and forbid direct pushes.
 
 **Does not touch**
@@ -166,7 +166,7 @@ A pull request that changes a gated file cannot merge without the required check
 
 ### Later, after G7
 
-A live agent package, a real blackboard, and a production tool broker stay out of this plan’s merge path. [FIRST-PRINCIPLES.md](FIRST-PRINCIPLES.md) section 7 and [rollout/security.md](rollout/security.md) already require a handoff review, named owners, and adversarial trials in the target environment. Those trials need a runtime this repository does not host.
+A live agent package, a real blackboard, and a production tool broker stay out of this plan’s merge path. [FIRST-PRINCIPLES.md](FIRST-PRINCIPLES.md) section 7 and [rollout/security.md](../rollout/security.md) already require a handoff review, named owners, and adversarial trials in the target environment. Those trials need a runtime this repository does not host.
 
 ## 3. End-of-editing goal-to-test matrix
 
@@ -252,7 +252,7 @@ G6 needs a human GitHub setting. A file-only PR cannot finish G6.
 | --- | --- | --- |
 | Pass | Read the PR template on a promise-changing PR | The template marks the change as human-gated. The PR stays unmerged until a human review. |
 | Pass | Read the PR template on a checker-only PR that keeps G1–G3 green | The template marks the change as eligible for unattended merge after CI and cold review. |
-| Mutant | Open a PR that edits `library/data-sci/in-force/human-gate.md` or `FIRST-PRINCIPLES.md` section 2.4 and labels it unattended | Review rejects the label. The PR does not merge without a human. |
+| Mutant | Open a PR that edits `library/data-sci/in-force/human-gate.md` or `docs/FIRST-PRINCIPLES.md` section 2.4 and labels it unattended | Review rejects the label. The PR does not merge without a human. |
 | Mutant | Open a PR that edits `skills/review-candidate.md` to allow a leaked candidate to reach the Release worker | Suite or cold review fails. The PR does not merge. |
 
 ### Suite smoke, every PR
@@ -284,7 +284,7 @@ These changes wait for the named human, even when CI is green.
 
 | Change | Human |
 | --- | --- |
-| Task, label, estimand, evaluation contract, training-serving contract, consumer commitment, served-version immutability, online-learning permission | Model owner ([FIRST-PRINCIPLES.md](FIRST-PRINCIPLES.md) section 2.4; [library/data-sci/in-force/human-gate.md](library/data-sci/in-force/human-gate.md)) |
+| Task, label, estimand, evaluation contract, training-serving contract, consumer commitment, served-version immutability, online-learning permission | Model owner ([FIRST-PRINCIPLES.md](FIRST-PRINCIPLES.md) section 2.4; [library/data-sci/in-force/human-gate.md](../library/data-sci/in-force/human-gate.md)) |
 | Promotion onto the production alias, a canary or A/B test that a consumer can see, a retrain or prediction backfill into a published surface, acceptance of known training-serving skew | Model owner |
 | A new administration runbook, or a change that adds a step, an apply, or a readable source | Administration owner |
 | Credential scope for workers other than the prediction plane | Security, still unnamed ([FIRST-PRINCIPLES.md](FIRST-PRINCIPLES.md) section 8) |

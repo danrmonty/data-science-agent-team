@@ -27,4 +27,4 @@ The platform engineer holds job placement on the existing platform, the supplier
 
 ## Source
 
-section 13 of FIRST-PRINCIPLES.md. The five-seat split is the peer of the data-engineering product star, retargeted to model work.
+section 13 of docs/FIRST-PRINCIPLES.md. The five-seat split is the peer of the data-engineering product star, retargeted to model work.

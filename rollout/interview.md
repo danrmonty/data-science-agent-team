@@ -2,7 +2,7 @@
 
 This interview plans a deployment. It grants no access, no approval, and no release. A live incident or a routine ticket uses the administration path at once.
 
-The rules and the five-line status are in [FIRST-PRINCIPLES.md section 9](../FIRST-PRINCIPLES.md#9-planning-interview). The capability layers are in [section 4](../FIRST-PRINCIPLES.md#4-capability-layers).
+The rules and the five-line status are in [FIRST-PRINCIPLES.md section 9](../docs/FIRST-PRINCIPLES.md#9-planning-interview). The capability layers are in [section 4](../docs/FIRST-PRINCIPLES.md#4-capability-layers).
 
 Ask one question at a time. The first question is: What do you want someone to be able to do?
 
